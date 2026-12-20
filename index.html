@@ -1,248 +1,83 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mtveri FM Radio</title>
-<meta name="description" content="Tbilisi-based electronic music radio. Live broadcasts and DJ sessions.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Noto+Sans+Georgian:wght@400;700&display=swap" rel="stylesheet">
-<style>
-:root{--paper:#e6e2da;--ink:#161412;--mute:#6f685f;--live:#2f4bff}
-@media (prefers-color-scheme:dark){:root{--paper:#161412;--ink:#e6e2da;--mute:#9b9388;--live:#6f86ff}}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font-family:"Archivo","Noto Sans Georgian",system-ui,sans-serif;font-size:1rem;line-height:1.5;padding-top:64px}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--live);outline-offset:2px}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-
-/* live bar */
-.bar{position:fixed;inset:0 0 auto 0;height:64px;display:flex;align-items:center;gap:1rem;padding:0 1.25rem;background:var(--paper);border-bottom:2px solid var(--ink);z-index:10}
-.bar .name{font-weight:900;font-stretch:75%;font-size:1.5rem;letter-spacing:-.01em;text-decoration:none}
-.play{width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;flex:none}
-.play svg{width:16px;height:16px;fill:currentColor}
-.np{min-width:0;flex:1;display:flex;align-items:center;gap:.6rem}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--mute);flex:none}
-.on .dot{background:var(--live)}
-@media (prefers-reduced-motion:no-preference){.on .dot{animation:pulse 1.6s ease-in-out infinite}}
-@keyframes pulse{50%{opacity:.25}}
-.np span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
-.vol{width:90px;accent-color:var(--ink)}
-@media (max-width:640px){.vol{display:none}}
-
-/* hero */
-.hero{padding:4rem 1.25rem 3rem;border-bottom:2px solid var(--ink)}
-.hero h1{font-weight:900;font-stretch:62%;font-size:clamp(3.5rem,17vw,15rem);line-height:.86;letter-spacing:-.02em}
-.hero p{margin-top:1.5rem;max-width:34ch;font-size:1.15rem}
-
-/* sections */
-section{padding:2.5rem 1.25rem;border-bottom:2px solid var(--ink)}
-h2{font-weight:900;font-stretch:75%;font-size:2.2rem;line-height:1;margin-bottom:1.25rem}
-.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem}
-.chip{border:2px solid var(--ink);border-radius:999px;padding:.2rem .85rem;font-weight:600}
-.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-
-/* archive */
-.show{border-top:1px solid var(--ink)}
-.show:last-child{border-bottom:1px solid var(--ink)}
-.row{width:100%;display:grid;grid-template-columns:7.5rem 1fr 1fr 5rem;gap:1rem;align-items:baseline;text-align:left;padding:1rem 0}
-.row:hover .t{text-decoration:underline;text-underline-offset:4px}
-.d,.g{color:var(--mute)}
-.t{font-weight:800;font-size:1.25rem}
-.go{text-align:right;font-weight:700}
-.player{padding:0 0 1.25rem}
-.player iframe{width:100%;height:120px;border:0}
-@media (max-width:700px){.row{grid-template-columns:1fr auto;gap:.15rem 1rem}.d,.g{grid-column:1}.go{grid-row:1;grid-column:2}}
-
-/* guests */
-.guests{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
-.guests button{font-weight:900;font-stretch:75%;font-size:clamp(1.6rem,5vw,3rem);line-height:1.1}
-.guests button:hover{color:var(--live)}
-.guests sup{font-size:.9rem;font-weight:600;color:var(--mute);margin-left:.15rem}
-
-/* schedule + about */
-.jump{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;margin-top:1.5rem;font-weight:700}
-.sched{list-style:none;padding:0}
-.sched li{display:grid;grid-template-columns:7rem 1fr auto;gap:1rem;align-items:baseline;padding:.9rem 0;border-top:1px solid var(--ink)}
-.sched li:last-child{border-bottom:1px solid var(--ink)}
-.sched .n{font-weight:800;font-size:1.25rem}
-.sched .w,.sched .tm{color:var(--mute)}
-.note{color:var(--mute);margin-top:1rem}
-.about{max-width:62ch}
-.about p+p{margin-top:1rem}
-
-footer{padding:2.5rem 1.25rem 4rem;display:flex;flex-wrap:wrap;gap:.5rem 2rem;font-weight:700}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="MtveriFM Radio — Sounds in the Dusty Grooves. Independent electronic music radio from Tbilisi.">
+  <title>MtveriFM Radio — Sounds in the Dusty Grooves</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="topline"><span>INDEPENDENT RADIO FROM TBILISI</span><span class="topline-right">SOUNDS IN THE DUSTY GROOVES</span></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="MtveriFM home"><span class="brand-mark">M<span>·</span>FM</span><span class="brand-sub">RADIO</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">MENU <span>＋</span></button>
+    <nav id="mainNav">
+      <a href="#live">LIVE</a><a href="#shows">SHOWS & SESSIONS</a><a href="#guest-mixes">GUEST MIXES</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a>
+    </nav>
+    <a class="header-live" href="#live"><i></i> LISTEN LIVE</a>
+  </header>
 
-<header class="bar" id="bar">
-  <a class="name" href="#top">Mtveri FM</a>
-  <button class="play" id="play" aria-label="Play live radio">
-    <svg viewBox="0 0 16 16" aria-hidden="true"><path id="ico" d="M3 1.5v13l11-6.5z"/></svg>
-  </button>
-  <div class="np"><i class="dot"></i><span id="now">Live radio</span></div>
-  <input class="vol" id="vol" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume">
-</header>
+  <main id="home">
+    <section class="hero">
+      <div class="hero-kicker"><span>MTVERIFM RADIO</span><span>EST. TBILISI</span></div>
+      <div class="hero-title-wrap">
+        <h1>SOUNDS IN<br><em>THE DUSTY</em><br>GROOVES<span class="red-dot">.</span></h1>
+        <div class="hero-side"><div class="orbit"></div><p>Electronic sounds.<br>Open-minded selections.<br>From Tbilisi to everywhere.</p></div>
+      </div>
+      <div class="hero-bottom"><span>MELODIC · DEEP · PROGRESSIVE · LEFTFIELD</span><a href="#live">TUNE IN <b>↓</b></a></div>
+    </section>
 
-<main id="top">
-  <div class="hero">
-    <h1>Sounds in the dust</h1>
-    <p>Tbilisi-based electronic music radio. Live broadcasts and DJ sessions. Press play to listen live.</p>
-    <nav class="jump" aria-label="Sections"><a href="#schedule">Schedule</a><a href="#archive">Archive</a><a href="#guests">Guests</a><a href="#about">About</a></nav>
-  </div>
+    <section class="live-section section-pad" id="live">
+      <div class="section-heading"><div><span class="eyebrow">01 / ON AIR</span><h2>LIVE RADIO</h2></div><span class="section-note">YOUR FREQUENCY, ANYWHERE.</span></div>
+      <div class="live-panel">
+        <div class="live-left">
+          <div class="live-status"><span class="pulse"></span><span id="liveLabel">MTVERIFM RADIO</span><span class="live-tag">LIVE STREAM</span></div>
+          <h3>Stay tuned.<br><em>Stay curious.</em></h3>
+          <p>Listen to MtveriFM directly from our stream.</p>
+          <div class="player-controls">
+            <button id="playButton" class="play-button" aria-label="Play radio"><span id="playIcon">▶</span></button>
+            <div class="player-meta"><strong id="playerState">READY TO PLAY</strong><span>laut.fm · MtveriFM Radio</span></div>
+            <div class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <audio id="radioAudio" preload="none" playsinline></audio>
+          <p class="player-hint" id="playerHint">Press play to start listening. Playback may take a moment to connect.</p>
+        </div>
+        <div class="live-right"><div class="live-art"><span class="art-ring ring-one"></span><span class="art-ring ring-two"></span><span class="art-core">M<span>·</span>FM</span><span class="art-caption">TRANSMITTING<br>FROM TBILISI</span></div></div>
+      </div>
+    </section>
 
-  <section id="schedule">
-    <h2>Schedule</h2>
-    <ul class="sched">
-      <li><span class="w">Tuesday</span><span class="n">Groove Mix Sessions</span><span class="tm">8:00 PM</span></li>
-      <li><span class="w">Thursday</span><span class="n">Guest Mix</span><span class="tm">8:00 PM</span></li>
-      <li><span class="w">Saturday</span><span class="n">Vinyl Sessions</span><span class="tm">2:00 PM</span></li>
-      <li><span class="w">Sunday</span><span class="n">Spotify Weekly</span><span class="tm">12:00 PM</span></li>
-    </ul>
-    <p class="note">All times are Georgia time (GET). Groove Mix Sessions airs monthly.</p>
-  </section>
+    <section class="shows-section section-pad" id="shows">
+      <div class="section-heading"><div><span class="eyebrow">02 / SELECTED FREQUENCIES</span><h2>SHOWS & SESSIONS</h2></div><span class="section-note">RESIDENTS · SERIES · SPECIALS</span></div>
+      <div class="show-grid">
+        <article class="show-card show-featured"><div class="show-image image-groove"><span class="image-index">01</span><span class="image-word">GROOVE<br>MIX SERIES</span></div><div class="show-info"><div><span class="eyebrow">MIX SERIES</span><h3>Groove Mix Series</h3></div><span class="arrow">↗</span><p>A continuous journey through deep, melodic and progressive sounds.</p></div></article>
+        <article class="show-card"><div class="show-image image-home"><span class="image-index">02</span><span class="image-word">HOME<br>SESSION</span></div><div class="show-info"><div><span class="eyebrow">STUDIO SERIES</span><h3>Home Session</h3></div><span class="arrow">↗</span><p>Personal selections, recorded in the studio and at home.</p></div></article>
+        <article class="show-card"><div class="show-image image-vinyl"><span class="image-index">03</span><span class="image-word">VINYL<br>SEASONS</span></div><div class="show-info"><div><span class="eyebrow">VINYL SERIES</span><h3>Vinyl Seasons</h3></div><span class="arrow">↗</span><p>Warm grooves and timeless records, selected and played on vinyl.</p></div></article>
+      </div>
+    </section>
 
-  <section id="archive">
-    <h2>Archive</h2>
-    <div class="chips" id="chips" aria-label="Filter by guest"></div>
-    <div id="shows"></div>
-  </section>
+    <section class="guest-section section-pad" id="guest-mixes">
+      <div class="section-heading"><div><span class="eyebrow">03 / OPEN DECKS</span><h2>GUEST MIXES</h2></div><span class="section-note">SOUNDS FROM FRIENDS & FELLOW SELECTORS</span></div>
+      <div class="guest-empty"><div class="guest-symbol">✳</div><div><h3>Guest frequencies<br>coming soon.</h3><p>Guest mixes will be collected here. Follow our SoundCloud for the latest uploads.</p><a class="text-link" id="soundcloudLink" href="https://soundcloud.com/" target="_blank" rel="noopener">EXPLORE ON SOUNDCLOUD ↗</a></div><span class="guest-count">ARCHIVE / 001—</span></div>
+    </section>
 
-  <section id="guests">
-    <h2>Guests</h2>
-    <ul class="guests" id="guestlist"></ul>
-  </section>
+    <section class="about-section section-pad" id="about">
+      <div class="section-heading"><div><span class="eyebrow">04 / THE STATION</span><h2>ABOUT MTVERIFM</h2></div><span class="section-note">A RADIO FOR THE LOVE OF SOUND.</span></div>
+      <div class="about-copy"><p class="about-lead">MtveriFM is an independent radio project built around <em>curiosity, connection and the culture of listening.</em></p><div class="about-detail"><p>Broadcasting from Tbilisi, Georgia, MtveriFM explores electronic music across melodic house, deep and tech house, progressive, techno, indie dance and beyond.</p><p>From dusty records to digital discoveries — a space for selectors, guests and listeners who believe in the journey.</p></div></div>
+    </section>
 
-  <section id="about">
-    <h2>About</h2>
-    <div class="about">
-      <p>Mtveri FM is an independent electronic music radio based in Tbilisi, with live broadcasts and DJ sessions. Erekle, its founder, is a music selector and record collector from Tbilisi, Georgia.</p>
-      <p>His connection with music started in early childhood, listening to his favorite rock bands on a reel-to-reel tape recorder, which shaped his listening culture. He was introduced to electronic music in 2000, when a friend gave him the Matt Darey Pure Euphoria CD compilation. After listening to it, he realized this music was for him, and a new stage of musical development began.</p>
-      <p>He got into the golden age of progressive house and trance during the 2000s, listened to many radio shows, went to clubs and critically evaluated DJ mixes. In 2004, Âme’s Mifune / Shiro EP and their self-titled album, released on Sonar Kollektiv, became his first steps into house and deep house.</p>
-      <p>This continued for years as a listener, collector and audiophile, but he lived, felt and searched like a DJ. After regularly playing at closed parties for friends, he recorded his first mix, Groove Mix 01, and uploaded it to Mixcloud. Today he is the author of the radio shows Vinyl Sessions, Spotify Weekly and Groove Mix Sessions.</p>
-    </div>
-  </section>
-</main>
+    <section class="contact-section section-pad" id="contact">
+      <div><span class="eyebrow">05 / KEEP IN TOUCH</span><h2>LET'S<br><em>CONNECT.</em></h2></div>
+      <div class="contact-links"><a id="instagramLink" href="https://instagram.com/" target="_blank" rel="noopener">INSTAGRAM <span>↗</span></a><a id="mixcloudLink" href="https://mixcloud.com/" target="_blank" rel="noopener">MIXCLOUD <span>↗</span></a><a id="youtubeLink" href="https://youtube.com/" target="_blank" rel="noopener">YOUTUBE <span>↗</span></a><a id="soundcloudContactLink" href="https://soundcloud.com/" target="_blank" rel="noopener">SOUNDCLOUD <span>↗</span></a></div>
+    </section>
+  </main>
 
-<footer>
-  <a href="https://www.mixcloud.com/live/mtverifm/">Live on Mixcloud</a>
-  <a href="https://www.mixcloud.com/mtverifm/">Mixcloud</a>
-  <a href="https://soundcloud.com/mtverifm">SoundCloud</a>
-  <a href="https://www.youtube.com/@mtverifm">YouTube</a>
-  <a href="https://www.instagram.com/mtverifm/">Instagram</a>
-  <a href="https://linktr.ee/mtverifm">Linktree</a>
-</footer>
-
-<script>
-/* ---- EDIT HERE ---------------------------------------------------
-   One entry per show. "mixcloud" is the path after mixcloud.com
-   e.g. https://www.mixcloud.com/mtverifm/my-show/  ->  "/mtverifm/my-show/"
-   Guests appear on the Guests list automatically.
-   The three entries below are placeholders: replace them with real shows. */
-const SHOWS = [
-  { date: "2026-10-28", title: "Replace with show title", guests: ["Guest One"], mixcloud: "/mtverifm/replace-me-1/" },
-  { date: "2026-10-21", title: "Replace with show title", guests: ["Guest Two", "Guest One"], mixcloud: "/mtverifm/replace-me-2/" },
-  { date: "2026-10-14", title: "Replace with show title", guests: [], mixcloud: "/mtverifm/replace-me-3/" }
-];
-const STREAM = "https://stream.laut.fm/mtverifmradio";
-const NOWPLAYING = "https://api.laut.fm/station/mtverifmradio/current_song";
-/* ------------------------------------------------------------------ */
-
-const $ = id => document.getElementById(id);
-const el = (tag, props = {}, kids = []) => { const n = Object.assign(document.createElement(tag), props); kids.forEach(k => n.append(k)); return n; };
-
-/* live player */
-const audio = new Audio();
-audio.volume = 0.8;
-let live = false, track = "Live radio";
-const ICON_PLAY = "M3 1.5v13l11-6.5z", ICON_STOP = "M3 2h4v12H3zM9 2h4v12H9z";
-
-function setLive(on) {
-  live = on;
-  $("bar").classList.toggle("on", on);
-  $("ico").setAttribute("d", on ? ICON_STOP : ICON_PLAY);
-  $("play").setAttribute("aria-label", on ? "Pause live radio" : "Play live radio");
-}
-$("play").onclick = () => {
-  if (live) { audio.pause(); audio.removeAttribute("src"); audio.load(); setLive(false); return; }
-  audio.src = STREAM;
-  audio.play().then(() => setLive(true)).catch(() => { $("now").textContent = "Stream is offline. Try again soon."; });
-};
-$("vol").oninput = e => { audio.volume = e.target.value; };
-audio.onerror = () => { if (live) { setLive(false); $("now").textContent = "Stream is offline. Try again soon."; } };
-
-async function nowPlaying() {
-  try {
-    const d = await (await fetch(NOWPLAYING)).json();
-    const artist = d.artist && d.artist.name ? d.artist.name : (d.artist || "");
-    track = [artist, d.title].filter(Boolean).join(" – ") || "Live radio";
-    $("now").textContent = track;
-  } catch (e) { /* keep the last text */ }
-}
-nowPlaying();
-setInterval(nowPlaying, 20000);
-
-/* archive + guests */
-let filter = null;
-const fmt = iso => new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
-
-function renderShows() {
-  const box = $("shows");
-  box.replaceChildren();
-  SHOWS.filter(s => !filter || s.guests.includes(filter)).forEach(s => {
-    const player = el("div", { className: "player", hidden: true });
-    const go = el("span", { className: "go", textContent: "Listen" });
-    const row = el("button", { className: "row", type: "button", ariaExpanded: "false" }, [
-      el("span", { className: "d", textContent: fmt(s.date) }),
-      el("span", { className: "t", textContent: s.title }),
-      el("span", { className: "g", textContent: s.guests.join(", ") }),
-      go
-    ]);
-    row.onclick = () => {
-      const open = player.hidden;
-      if (open && !player.firstChild) {
-        player.append(el("iframe", {
-          title: s.title, loading: "lazy",
-          src: "https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&feed=" + encodeURIComponent(s.mixcloud)
-        }));
-      }
-      player.hidden = !open;
-      row.setAttribute("aria-expanded", open);
-      go.textContent = open ? "Close" : "Listen";
-    };
-    box.append(el("div", { className: "show" }, [row, player]));
-  });
-}
-
-function renderGuests() {
-  const counts = {};
-  SHOWS.forEach(s => s.guests.forEach(g => counts[g] = (counts[g] || 0) + 1));
-  const names = Object.keys(counts).sort((a, b) => a.localeCompare(b));
-
-  const chips = $("chips");
-  chips.replaceChildren();
-  [null, ...names].forEach(n => {
-    const b = el("button", { className: "chip", type: "button", textContent: n || "All shows" });
-    b.setAttribute("aria-pressed", String(filter === n));
-    b.onclick = () => setFilter(n);
-    chips.append(b);
-  });
-
-  const list = $("guestlist");
-  list.replaceChildren();
-  names.forEach(n => {
-    const b = el("button", { type: "button" }, [n, el("sup", { textContent: counts[n] })]);
-    b.onclick = () => { setFilter(n); $("archive").scrollIntoView(); };
-    list.append(el("li", {}, [b]));
-  });
-}
-
-function setFilter(n) { filter = n; renderShows(); renderGuests(); }
-renderShows();
-renderGuests();
-</script>
+  <footer><a class="footer-brand" href="#home">MTVERI<span>·</span>FM</a><span>© <span id="year"></span> MTVERIFM RADIO</span><span>SOUNDS IN THE DUSTY GROOVES.</span><a href="#home">BACK TO TOP ↑</a></footer>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
