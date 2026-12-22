@@ -1,23 +1,24 @@
-MTVERIFM RADIO — NEW TEST WEBSITE
+MTVERIFM RADIO — CMS-READY SITE
 
-This is a separate static website project. It does not modify your existing live website.
+This version keeps the existing MtveriFM design and public laut.fm listener stream.
+It adds content files and a Pages CMS configuration.
 
-DEPLOY
-1. Extract this ZIP on your computer.
-2. In Netlify, open the NEW test project (not the old live project).
-3. Use Deploy manually / drag-and-drop.
-4. Upload the extracted folder containing index.html, styles.css, config.js and script.js.
+IMPORTANT:
+- Do not upload passwords or private broadcast credentials.
+- The public stream URL remains in config.js.
+- The CMS edits website content through GitHub. It does not provide a visual design editor.
+- The Netlify project must be connected to this GitHub repository and deploy from the main branch.
 
-LIVE RADIO
-The public listener stream is configured in config.js:
-https://stream.laut.fm/mtverifmradio
+CONTENT MANAGEMENT:
+1. Sign in to https://app.pagescms.org with GitHub.
+2. Install/authorize the Pages CMS GitHub App for the account that owns MtveriFM-Radio.
+3. Open the MtveriFM-Radio repository and select the main branch.
+4. Pages CMS reads .pages.yml automatically.
+5. Edit Site Settings, Shows & Sessions, Radio Schedule, or Guest Mixes.
+6. Save changes. Each save commits to GitHub. Netlify publishes when its Git integration is connected.
 
-The player starts only after a visitor presses Play. Browsers generally block autoplay with sound.
+MEDIA:
+Uploaded guest cover images are stored in /uploads and referenced by the website.
 
-IMPORTANT SECURITY
-Never put your laut.fm broadcast password, BUTT password, Icecast source password, or admin credentials in this website. The site only needs the public listener stream URL.
-
-SOCIAL LINKS
-Update the public links in config.js when you are ready. The SoundCloud and social URLs are placeholders until confirmed.
-
-This project is static HTML/CSS/JavaScript. No server, database, or audio-file hosting is required.
+DEPLOY:
+The repository root should contain index.html, styles.css, config.js, script.js, .pages.yml, content/, and uploads/.

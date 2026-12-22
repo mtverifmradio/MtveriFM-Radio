@@ -1,0 +1,107 @@
+media:
+  input: uploads
+  output: /uploads
+
+content:
+  - name: site-settings
+    label: Site Settings / About & Links
+    type: file
+    path: content/settings.json
+    fields:
+      - name: aboutLead
+        label: About headline
+        type: text
+      - name: aboutParagraph1
+        label: About paragraph 1
+        type: rich-text
+      - name: aboutParagraph2
+        label: About paragraph 2
+        type: rich-text
+      - name: soundcloudUrl
+        label: SoundCloud URL
+        type: string
+      - name: mixcloudUrl
+        label: Mixcloud URL
+        type: string
+      - name: youtubeUrl
+        label: YouTube URL
+        type: string
+      - name: instagramUrl
+        label: Instagram URL
+        type: string
+
+  - name: shows
+    label: Shows & Sessions
+    type: file
+    path: content/shows.json
+    list: true
+    fields:
+      - name: category
+        label: Category
+        type: string
+      - name: title
+        label: Show title
+        type: string
+        required: true
+      - name: description
+        label: Description
+        type: text
+      - name: artworkLabel
+        label: Artwork text
+        type: string
+      - name: artworkStyle
+        label: Artwork style
+        type: select
+        options:
+          values:
+            - groove
+            - home
+            - vinyl
+
+  - name: schedule
+    label: Radio Schedule
+    type: file
+    path: content/schedule.json
+    list: true
+    fields:
+      - name: day
+        label: Day
+        type: string
+        required: true
+      - name: time
+        label: Time
+        type: string
+      - name: showName
+        label: Show name
+        type: string
+        required: true
+      - name: note
+        label: Description
+        type: text
+
+  - name: guest-mixes
+    label: Guest Mixes
+    type: file
+    path: content/guest-mixes.json
+    list: true
+    fields:
+      - name: artist
+        label: Guest DJ
+        type: string
+        required: true
+      - name: mixTitle
+        label: Mix title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+      - name: soundcloudUrl
+        label: SoundCloud link
+        type: string
+      - name: mixcloudUrl
+        label: Mixcloud link
+        type: string
+      - name: cover
+        label: Cover image
+        type: image
